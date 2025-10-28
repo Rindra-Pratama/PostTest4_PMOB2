@@ -1,6 +1,12 @@
 package com.Rindra.posttest4_pmob
 
-data class Citizen(
+import androidx.room.Entity
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "Warga")
+data class EntitasWarga(
+    @PrimaryKey(autoGenerate = true)
+    val id: Int = 0,
     val nama: String,
     val nik: Long,
     val kabupaten: String,

@@ -6,7 +6,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.Rindra.posttest4_pmob.databinding.ItemCitizenBinding
 
 class CitizenAdapter(
-    private val items: MutableList<Citizen>
+    private val items: MutableList<Warga>
 ) : RecyclerView.Adapter<CitizenAdapter.VH>() {
 
     inner class VH(val b: ItemCitizenBinding) : RecyclerView.ViewHolder(b.root)
@@ -25,7 +25,7 @@ class CitizenAdapter(
 
     override fun getItemCount() = items.size
 
-    fun add(c: Citizen) {
+    fun add(c: Warga) {
         items.add(c)
         notifyItemInserted(items.size - 1)
     }

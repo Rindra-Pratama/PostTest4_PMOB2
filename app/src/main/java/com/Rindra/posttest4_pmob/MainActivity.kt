@@ -14,11 +14,13 @@ import com.Rindra.posttest4_pmob.databinding.ActivityMainBinding
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.launch
 
+
+
 class MainActivity : AppCompatActivity() {
     private lateinit var b: ActivityMainBinding
     private lateinit var adapter: CitizenAdapter
 
-    private lateinit var dao: CitizenDao
+    private lateinit var dao: WargaDao
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -28,13 +30,13 @@ class MainActivity : AppCompatActivity() {
 
         val db = Room.databaseBuilder(
             applicationContext,
-            AppDataBase::class.java,
-            "citizen.db"
+            WargaDatabase::class.java,
+            "Warga.db"
         )
             .fallbackToDestructiveMigration()
             .build()
 
-        dao = db.citizenDao()
+        dao = db.WargaDao()
 
 
         val statusArr = resources.getStringArray(R.array.status_pernikahan)
@@ -54,7 +56,7 @@ class MainActivity : AppCompatActivity() {
                 adapter.clearAll()
                 list.forEach { e ->
                     adapter.add(
-                        Citizen(
+                        Warga(
                             nama = e.nama,
                             nik = e.nik,
                             kabupaten = e.kabupaten,
@@ -75,7 +77,7 @@ class MainActivity : AppCompatActivity() {
 
             lifecycleScope.launch {
                 dao.insert(
-                    CitizenEntity(
+                    EntitasWarga(
                         nama = data.nama,
                         nik = data.nik,
                         kabupaten = data.kabupaten,
@@ -100,7 +102,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun collectForm(): Citizen? {
+    private fun collectForm(): Warga? {
         val nama = b.etNama.text?.toString()?.trim().orEmpty()
         val nikStr = b.etNik.text?.toString()?.trim().orEmpty()
         val kab = b.etKabupaten.text?.toString()?.trim().orEmpty()
@@ -131,7 +133,7 @@ class MainActivity : AppCompatActivity() {
         if (rt == null) { b.etRT.error = "RT harus angka"; return null }
         if (rw == null) { b.etRW.error = "RW harus angka"; return null }
 
-        return Citizen(
+        return Warga(
             nama = nama,
             nik = nik,
             kabupaten = kab,

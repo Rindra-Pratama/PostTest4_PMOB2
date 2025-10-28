@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">Data Kewarganegaraan</string>
+    <string name="app_name">Identitas_4</string>
 
     <string-array name="status_pernikahan">
         <item>Belum Menikah</item>
